@@ -43,6 +43,8 @@ jobs:
           git diff --exit-code --stat || (echo "Code formatting changes detected. Run dotnet format and commit changes." && exit 1)
 
   qodana:
+    # Only in the internal repository: the public mirror has no linux-x64 runner or Qodana token
+    if: github.repository == 'tracebit-com/tracebit-cli-internal'
     runs-on: linux-x64
     permissions:
       contents: write
